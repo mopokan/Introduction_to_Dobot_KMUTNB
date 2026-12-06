@@ -1,0 +1,18 @@
+# Conda environment for the Dobot lab.
+#
+#   conda env create -f environment.yml
+#   conda activate dobot-kmutnb
+#
+# Conda supplies the interpreter; the three libraries come from pip, which is
+# how the reference lab machine is set up. The modified pydobot library is NOT
+# listed here — it is vendored in ./pydobot and must not be installed.
+name: dobot-kmutnb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - pyserial==3.4
+      - numpy==2.0.1
+      - opencv-python==4.10.0.84

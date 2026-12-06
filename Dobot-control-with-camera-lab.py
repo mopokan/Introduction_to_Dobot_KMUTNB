@@ -1,5 +1,6 @@
 import pydobot
 import ast
+import os
 import cv2
 import numpy as np
 from operator import itemgetter
@@ -181,7 +182,7 @@ def stacking_system():
         original_list_size = len(position_log)
         for n in range(len(object_sort_f)):
             if(object_sort_i[m]['Color'] == object_sort_f[n]['Color'] ):
-                o = str(open("/home/sakucom/Documents/Intro_to_Eng_Work/Introduction_to_Dobot_KMUTNB/"+filename).readlines())
+                o = str(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)).readlines())
                 positionData = ast.literal_eval(o[2:-2])
                 #planing start
                 if(n ==  0):
@@ -279,7 +280,7 @@ positionData = []#position data list
 counter = []#counter of Number of movement list
 selectmode = input('Insert Command please! [HELP(-h)]:')#recieve string
 if(selectmode == "-np"):
-    f = open("/home/sakucom/Documents/Intro_to_Eng_Work/Introduction_to_Dobot_KMUTNB/"+filename, "w")
+    f = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), filename), "w")
     (i,j,k,m,j1,j2,j3,j4) = device.pose()#get pose
     positionxyz = [i,j,k]
     positionData.append(positionxyz)
@@ -299,7 +300,7 @@ if(selectmode == "-np"):
     camera_leveling_setup() #camera leveling setup
     print("New profile is ready to use!")
 elif(selectmode == "y"):
-    o = str(open("/home/sakucom/Documents/Intro_to_Eng_Work/Introduction_to_Dobot_KMUTNB/"+filename).readlines())
+    o = str(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)).readlines())
     positionData = ast.literal_eval(o[2:-2])
     print(positionData)
     q = positionData[0][0]

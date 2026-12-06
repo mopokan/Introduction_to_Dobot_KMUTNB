@@ -1,0 +1,9 @@
+# Dependencies for the lab scripts, for use with pip in a plain virtual
+# environment. Conda users should use environment.yml instead, which installs
+# these same versions.
+#
+# The modified pydobot library is NOT listed here — it is vendored in ./pydobot
+# and must not be installed from PyPI. See pydobot/NOTICE.md.
+pyserial==3.4
+numpy==2.0.1
+opencv-python==4.10.0.84

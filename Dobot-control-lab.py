@@ -1,6 +1,7 @@
 from serial.tools import list_ports
 import pydobot
 import ast
+import os
 #manual_custom_Position
 '''device = pydobot.Dobot(port= "/dev/ttyUSB0")
 (x,y,z,r,j1,j2,j3,j4) = device.pose()
@@ -28,7 +29,7 @@ positionData = []#position data list
 counter = []#counter of Number of movement list
 selectmode = input('New set(-ns),Pre set(press any key and enter):')#recieve string
 if(selectmode == "-ns"):
-    f = open("/home/sakucom/Documents/Intro_to_Eng_Work/Introduction_to_Dobot_KMUTNB/"+filename, "w")
+    f = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), filename), "w")
     (i,j,k,m,j1,j2,j3,j4) = device.pose()#get pose
     positionxyz = [i,j,k]
     positionData.append(positionxyz)
@@ -47,7 +48,7 @@ if(selectmode == "-ns"):
     f.close()
 p = input('Are you ready?(y|n):')
 if(p == "y"):
-    o = str(open("/home/sakucom/Documents/Intro_to_Eng_Work/Introduction_to_Dobot_KMUTNB/"+filename).readlines())
+    o = str(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), filename)).readlines())
     positionData = ast.literal_eval(o[2:-2])
     print(positionData)
     q = positionData[0][0]
